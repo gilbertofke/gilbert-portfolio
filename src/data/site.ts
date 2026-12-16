@@ -5,9 +5,9 @@ export const site = {
   shortName: "Gilbert Tangus",
   fullName: "Gilbert Cheruiyot Tangus",
   url: "https://tangus.vercel.app",
-  tagline: "AI Systems Engineer and Consultant",
+  tagline: "AI Engineer",
   description:
-    "AI systems engineer and consultant building agents, retrieval and model serving, with evaluation, governance and cost control built in.",
+    "AI engineer building agents, retrieval and model serving, with evaluation, governance and cost control built in.",
   location: "Kenya",
   hero: {
     headline: "I build AI systems that teams can trust, run and afford.",

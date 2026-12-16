@@ -3,29 +3,16 @@ import type { Project } from "@/lib/types";
 
 type ProjectPreviewProps = {
   preview: Project["preview"];
-  title: string;
   wide?: boolean;
 };
 
 export default function ProjectPreview({
   preview,
-  title,
   wide = false,
 }: ProjectPreviewProps) {
   const ratio = wide ? "aspect-video" : "aspect-[2/1]";
 
-  if (!preview) {
-    return (
-      <div
-        className={`flex ${ratio} w-full items-center justify-center border-b border-dashed border-navy/25 bg-white px-6 text-center text-sm text-muted`}
-      >
-        <p>
-          Preview coming soon
-          <span className="sr-only"> for {title}</span>
-        </p>
-      </div>
-    );
-  }
+  if (!preview) return null;
 
   if (preview.type === "video") {
     return (
