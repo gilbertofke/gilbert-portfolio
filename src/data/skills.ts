@@ -9,7 +9,7 @@ export const skillGroups: SkillGroup[] = [
     title: "Serving and adapting models",
     summary:
       "Running open and hosted models efficiently, and knowing what each request costs.",
-    core: ["Ollama", "vLLM"],
+    core: ["Ollama", "vLLM", "LiteLLM"],
   },
   {
     id: "agents",
@@ -24,7 +24,7 @@ export const skillGroups: SkillGroup[] = [
     title: "Containers, cloud and delivery",
     summary:
       "Services a team can run on its own infrastructure or in the cloud.",
-    core: ["AWS", "Docker", "Terraform", "GitHub Actions", "Linux", "Git", "Vercel"],
+    core: ["AWS", "Docker", "Kubernetes", "Terraform", "GitHub Actions", "Linux", "Git", "Vercel"],
   },
   {
     id: "evidence",
