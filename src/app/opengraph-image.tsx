@@ -51,7 +51,7 @@ export default function OpengraphImage() {
           </div>
         </div>
         <div style={{ display: "flex", fontSize: 30 }}>
-          Building PikiBytes in the open
+          Building RaEasy Core in the open
         </div>
       </div>
     ),

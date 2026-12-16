@@ -143,7 +143,7 @@ export default function ProjectCard({
           {status.label}
         </span>
       </div>
-      <ProjectPreview preview={project.preview} title={project.title} wide={featured} />
+      <ProjectPreview preview={project.preview} wide={featured} />
 
       <div
         className={

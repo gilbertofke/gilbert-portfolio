@@ -9,33 +9,25 @@ export const lensLabels: Record<Lens, string> = {
 
 export const projects: Project[] = [
   {
-    slug: "pikibytes",
-    title: "PikiBytes",
+    slug: "raeasy-core",
+    title: "RaEasy Core",
     oneLiner:
-      "Open-source early warning for fleet battery telemetry, where explainable detectors decide and a local model explains.",
-    lens: "infra",
+      "An early open-source pipeline that masks structured identifiers before a local model reads a sales call, and records what each task takes.",
+    lens: "ai",
     kind: "personal",
     role: "Designer and builder",
-    stack: [
-      "LLM infrastructure",
-      "RAG",
-      "Governance",
-      "Cost control",
-      "Kubernetes",
-    ],
+    stack: ["Python", "FastAPI", "Ollama", "PII masking", "Evaluation"],
     shows:
-      "Self-hosted model serving, retrieval with read-only tools, an audit log with replay, per-tenant cost caps, and failure drills on a local Kubernetes cluster.",
+      "Masking before inference, field extraction with an open-weight model, per-task token and time logging, and an evaluation on held-out data.",
     problem:
-      "Fleet batteries report voltage, current and temperature all day, and the readings that matter are rare. A model that watches every reading is costly and hard to audit, and a model that decides alone is hard to trust. The design keeps the decision with simple detectors whose logic can be read and tested, and uses a model only to explain what they found.",
+      "Teams want AI on their sales calls without sending customer details to a public tool or paying for heavy infrastructure.",
     architecture:
-      "The design has explainable detectors flag unusual readings. A local open-weight model then explains each alert in plain language, using retrieval over a runbook and read-only tools, so it can look things up but cannot change anything. Every decision goes into an audit log that can be replayed, each tenant has a cost cap, and the whole system is packaged as a Helm chart for a three-node Kubernetes cluster.",
-        limits: "This project runs on simulated telemetry, not real fleet data.",
-    links: {},
-    preview: {
-      src: "/images/pikibytes.webp",
-      alt: "Concept illustration of an electric motorcycle sending simulated battery readings to PikiBytes, which shows a fleet dashboard with a heat alert and a plain-language explanation.",
-      type: "image",
-    },
+      "Plain code masks structured identifiers first. A local open-weight model then extracts six sales fields from the masked text. Each task is logged with its tokens and seconds, and results go to a mock CRM file.",
+    outcome:
+      "On 200 held-out synthetic calls, no structured identifier survived masking and 161 calls had all six fields correct (80.5%).",
+    limits:
+      "Early build, measured on synthetic data only. Names are masked only after a cue phrase, and 29.8% of them survived.",
+    links: { github: "https://github.com/gilbertofke/raeasy-core" },
     status: "building",
     featured: true,
   },
